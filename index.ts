@@ -1,6 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import path from 'path';
-import { getDisplayMessage } from './controller.js';
+import { getDisplayMessage } from './controller.ts';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
