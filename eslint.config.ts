@@ -4,7 +4,10 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   {
-    files: ['**/*.{js,ts,mjs,cjs}'],
+    ignores: ['**/dist/**', '**/node_modules/**'],
+  },
+  {
+    files: ['**/*.{js,ts,tsx,mjs,cjs}'],
     languageOptions: {
       parser: tseslint.parser,
       globals: {

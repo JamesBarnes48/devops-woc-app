@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2024",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -10,9 +12,14 @@
     "allowImportingTsExtensions": true
   },
   "include": [
-    "**/*.ts"
+    "eslint.config.ts",
+    "backend/**/*.ts",
+    "frontend/src/**/*.ts",
+    "frontend/src/**/*.tsx",
+    "frontend/vite.config.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "**/dist"
   ]
 }
