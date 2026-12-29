@@ -14,3 +14,8 @@
 
 - Backend: `npm run dev:backend`
 - Frontend: `npm run dev:frontend` (proxies `/api` requests to `http://localhost:3000`)
+
+### Docker Compose
+
+1. Run `docker compose up --build`
+2. Open `http://localhost:3000` in your browser
