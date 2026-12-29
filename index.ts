@@ -1,1 +1,14 @@
-console.log('hello world');
+import express, { type Request, type Response } from 'express';
+import path from 'path';
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = 'localhost';
+
+app.get('/', (_req: Request, res: Response) => {
+    res.sendFile(path.join(import.meta.dirname, 'index.html'));
+});
+
+app.listen(PORT, HOST, () => {
+    console.log(`Server running at http://${HOST}:${PORT}/`);
+});
