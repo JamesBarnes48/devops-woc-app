@@ -18,5 +18,19 @@
   <body>
     <h1>Hello, World!</h1>
     <p>Your local web app is running.</p>
+    <p id="message">Loading...</p>
+    <script>
+      fetch('/api/message')
+        .then((res) => {
+          if (!res.ok) throw new Error('Failed to load message');
+          return res.json();
+        })
+        .then((data) => {
+          document.getElementById('message').textContent = data.message;
+        })
+        .catch(() => {
+          document.getElementById('message').textContent = 'Unable to load message.';
+        });
+    </script>
   </body>
 </html>
