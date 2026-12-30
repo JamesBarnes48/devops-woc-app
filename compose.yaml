@@ -8,4 +8,7 @@ services:
     environment:
       - PORT=3000
       - HOST=0.0.0.0
+      - APP_ENV=${APP_ENV:-development}
+      - APP_BANNER=${APP_BANNER:-Running in local Docker}
+      - SHOW_DEBUG_INFO=${SHOW_DEBUG_INFO:-true}
     restart: unless-stopped
