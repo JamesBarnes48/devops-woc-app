@@ -32,3 +32,9 @@ variable "show_debug_info" {
   type        = bool
   default     = true
 }
+
+variable "acr_sku" {
+  description = "SKU for the Azure Container Registry (Basic, Standard, or Premium)"
+  type        = string
+  default     = "Basic"
+}

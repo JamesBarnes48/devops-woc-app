@@ -29,11 +29,6 @@ resource "azurerm_resource_group" "rg" {
   }
 }
 
-# Reads an existing Azure Resource Group
-data "azurerm_resource_group" "existing" {
-  name = "devops_woc"
-}
-
 # Creates a free tier Azure App Configuration store
 resource "azurerm_app_configuration" "config" {
   name                = "${var.app_name_prefix}-cfg-${var.environment}"
@@ -62,4 +57,17 @@ resource "azurerm_app_configuration_key" "show_debug_info" {
   key                    = "SHOW_DEBUG_INFO"
   label                  = var.environment
   value                  = tostring(var.show_debug_info)
+}
+
+# Creates an Azure Container Registry for storing the app's Docker images
+resource "azurerm_container_registry" "acr" {
+  name                = replace("${var.app_name_prefix}acr${var.environment}", "-", "")
+  resource_group_name = azurerm_resource_group.rg.name
+  location            = azurerm_resource_group.rg.location
+  sku                 = var.acr_sku
+  admin_enabled       = false
+
+  tags = {
+    environment = var.environment
+  }
 }

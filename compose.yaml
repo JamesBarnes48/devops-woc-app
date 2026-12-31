@@ -1,5 +1,6 @@
 services:
   app:
+    image: ${ACR_LOGIN_SERVER:-devops-woc-app}/app:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: Dockerfile
