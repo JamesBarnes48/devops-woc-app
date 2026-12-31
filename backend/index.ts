@@ -1,6 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import path from 'path';
 import { getDisplayMessage } from './controller.ts';
+import { loadAppConfig } from './config.ts';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -9,6 +10,8 @@ const frontendDistDir = process.env.FRONTEND_DIST_PATH
     ? path.resolve(process.env.FRONTEND_DIST_PATH)
     : path.resolve(import.meta.dirname, '../frontend/dist');
 
+const appConfig = await loadAppConfig();
+
 app.use(express.static(frontendDistDir));
 
 app.get('/api/message', (_req: Request, res: Response) => {
@@ -16,11 +19,7 @@ app.get('/api/message', (_req: Request, res: Response) => {
 });
 
 app.get('/api/config', (_req: Request, res: Response) => {
-    res.json({
-        environment: process.env.APP_ENV || 'development',
-        banner: process.env.APP_BANNER || 'Running in local development',
-        showDebugInfo: process.env.SHOW_DEBUG_INFO === 'true',
-    });
+    res.json(appConfig);
 });
 
 app.get('/{*splat}', (_req: Request, res: Response) => {

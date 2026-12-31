@@ -12,6 +12,12 @@ output "app_configuration_endpoint" {
   value       = azurerm_app_configuration.config.endpoint
 }
 
+output "app_configuration_connection_string" {
+  description = "Read-only connection string for the Azure App Configuration store"
+  value       = azurerm_app_configuration.config.primary_read_key[0].connection_string
+  sensitive   = true
+}
+
 output "app_config_values" {
   description = "Key-value pairs managed in Azure App Configuration"
   value = {

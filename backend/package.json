@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@azure/app-configuration": "^1.13.2",
     "express": "^5.3.0"
   },
   "devDependencies": {
