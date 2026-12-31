@@ -24,7 +24,7 @@ variable "app_name_prefix" {
 variable "app_banner" {
   description = "Banner message displayed in the React UI (passed as APP_BANNER)"
   type        = string
-  default     = "Welcome to DevOps WoC (dev)"
+  default     = "No app banner found"
 }
 
 variable "show_debug_info" {

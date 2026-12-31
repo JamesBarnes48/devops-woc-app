@@ -10,8 +10,8 @@ type AppConfigClient = Pick<AppConfigurationClient, 'listConfigurationSettings'>
 
 export function getEnvConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     return {
-        environment: env.APP_ENV || 'development',
-        banner: env.APP_BANNER || 'Running in local development',
+        environment: env.APP_ENV || 'dev',
+        banner: env.APP_BANNER || 'No app banner found',
         showDebugInfo: env.SHOW_DEBUG_INFO === 'true',
     };
 }
